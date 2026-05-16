@@ -1,0 +1,148 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #222;
+    color: white;
+    overflow: hidden;
+}
+
+header {
+    background: #2e7d32;
+    padding: 15px;
+    text-align: center;
+}
+
+#panelSuperior {
+    margin-top: 10px;
+}
+
+#panelSuperior button {
+    padding: 10px;
+    margin: 5px;
+    border: none;
+    background: #66bb6a;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#panelSuperior button:hover {
+    background: #43a047;
+}
+
+#soles {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+#campo {
+    width: 100%;
+    height: 520px;
+
+    background-image: url("https://images.alphacoders.com/514/514664.jpg");
+    background-size: cover;
+    background-position: center;
+
+    position: relative;
+    overflow: hidden;
+
+    border-top: 5px solid #33691e;
+    border-bottom: 5px solid #33691e;
+}
+
+/* Líneas */
+
+#campo::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    background-image:
+        linear-gradient(to bottom,
+            transparent 19%,
+            rgba(255,255,255,0.15) 20%,
+            transparent 21%,
+            transparent 39%,
+            rgba(255,255,255,0.15) 40%,
+            transparent 41%,
+            transparent 59%,
+            rgba(255,255,255,0.15) 60%,
+            transparent 61%,
+            transparent 79%,
+            rgba(255,255,255,0.15) 80%,
+            transparent 81%);
+}
+
+.planta {
+    position: absolute;
+    font-size: 60px;
+    z-index: 5;
+}
+
+.zombie {
+    position: absolute;
+    font-size: 65px;
+    z-index: 5;
+}
+
+.bala {
+    position: absolute;
+    font-size: 25px;
+    z-index: 10;
+}
+
+.sol {
+    position: absolute;
+    font-size: 45px;
+    cursor: pointer;
+    animation: caer 6s linear forwards;
+    z-index: 20;
+}
+
+@keyframes caer {
+
+    from {
+        transform: translateY(-100px);
+    }
+
+    to {
+        transform: translateY(500px);
+    }
+}
+
+#contador {
+    background: #1b5e20;
+    padding: 10px;
+    text-align: center;
+    font-size: 22px;
+}/* CUADRICULA VISUAL */
+
+#campo::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background-image:
+
+        linear-gradient(
+            to right,
+            rgba(255,255,255,0.08) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            to bottom,
+            rgba(255,255,255,0.08) 1px,
+            transparent 1px
+        );
+
+    background-size: 120px 95px;
+
+    pointer-events: none;
+}
